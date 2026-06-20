@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartHire AI Assistant</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="chat-page">
+      <!-- HEADER -->
+      <div class="chat-header">
+        SmartHire HR Assistant — AI Recruitment Expert
+      </div>
+
+      <!-- CHAT MESSAGES -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="bot-message">
+          👋 Welcome! I'm your AI recruitment assistant.
+
+          <br /><br />
+
+          I can help you with:
+          <br />
+          ✔ Candidate ranking
+          <br />
+          ✔ Skills search
+          <br />
+          ✔ Experience filtering
+          <br />
+          ✔ Ranking explanation
+
+          <br /><br />
+
+          Examples:
+          <br />
+          • top 5 cvs
+          <br />
+          • python candidates
+          <br />
+          • candidates with 3 years experience
+          <br />
+          • why is the first candidate ranked first
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="chat-input-form">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask anything about candidates..."
+          autocomplete="off"
+        />
+
+        <button onclick="sendMessage()">Send →</button>
+      </div>
+    </div>
+
+    <script>
+      async function sendMessage() {
+        let input = document.getElementById("chatInput");
+
+        let query = input.value.trim();
+
+        if (query === "") return;
+
+        let chatMessages = document.getElementById("chatMessages");
+
+        // USER MESSAGE
+        chatMessages.innerHTML += `
+          <div class="user-message">
+            ${query}
+          </div>
+        `;
+
+        // CLEAR INPUT
+        input.value = "";
+
+        // AUTO SCROLL
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // SEND REQUEST TO FLASK
+        let response = await fetch("/chatbot", {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+
+          body: "query=" + encodeURIComponent(query),
+        });
+
+        let data = await response.text();
+
+        // BOT MESSAGE
+        chatMessages.innerHTML += `
+          <div class="bot-message">
+            ${data.replace(/\n/g, "<br>")}
+          </div>
+        `;
+
+        // AUTO SCROLL
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // ENTER KEY SUPPORT
+      document
+        .getElementById("chatInput")
+        .addEventListener("keypress", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+
+            sendMessage();
+          }
+        });
+    </script>
+  </body>
+</html>

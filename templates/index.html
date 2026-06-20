@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartHire AI | Intelligent Recruitment Platform</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>✨ SmartHire AI Recruitment System</h1>
+      <p
+        class="text-center"
+        style="color: var(--gray-500); margin-bottom: 2rem; font-size: 0.9rem"
+      >
+        AI-powered candidate ranking & intelligent HR assistant
+      </p>
+
+      <form action="/rank" method="POST" enctype="multipart/form-data">
+        <h3>📄 Upload CV Documents</h3>
+        <input
+          type="file"
+          name="cvs"
+          multiple
+          required
+          accept=".pdf,.docx,.txt,.doc"
+        />
+
+        <h3>📝 Job Description</h3>
+        <textarea
+          name="job_description"
+          rows="6"
+          placeholder="Paste the complete job description here... Include required skills, qualifications, responsibilities, and any other relevant details."
+        ></textarea>
+
+        <h3>🎯 Number of Top Candidates</h3>
+        <input type="number" name="top_n" value="5" min="1" max="50" />
+
+        <button type="submit"><span>🚀</span> Rank Candidates</button>
+      </form>
+
+      <hr />
+
+      <div class="chatbot-box">
+        <h2>💬 AI HR Assistant</h2>
+        <p
+          style="
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+          "
+        >
+          Ask questions about candidates, compare qualifications, or get
+          insights about your recruitment pipeline.
+        </p>
+        <a href="/chat">
+          <button
+            type="button"
+            style="
+              background: linear-gradient(
+                135deg,
+                var(--accent-dark) 0%,
+                var(--accent) 100%
+              );
+            "
+          >
+            <span>💬</span> Open Chat Assistant
+          </button>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

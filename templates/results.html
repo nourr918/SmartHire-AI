@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartHire | Candidate Ranking Results</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>📊 SmartHire Ranking Results</h1>
+
+      <p
+        class="text-center"
+        style="color: var(--gray-500); margin-bottom: 2rem; font-size: 0.9rem"
+      >
+        AI-powered semantic matching results — top candidates ranked by
+        relevance
+      </p>
+
+      <h2>🏆 Top Ranked Candidates</h2>
+
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Candidate Name</th>
+              <th>Similarity Score</th>
+              <th>Match Level</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for row in data %}
+
+            <tr>
+              <td style="font-weight: 700; color: var(--primary)">
+                #{{ loop.index }}
+              </td>
+
+              <td style="font-weight: 600">{{ row[0] }}</td>
+
+              <td>{{ "%.2f"|format(row[1] * 100) }}%</td>
+
+              <td>
+                {% if row[1] >= 0.25 %} 🟢 High Match {% elif row[1] >= 0.15 %}
+                🟡 Medium Match {% else %} 🔴 Low Match {% endif %}
+              </td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 2rem; text-align: center">
+        <a href="/" style="text-decoration: none">
+          <button>← Back to Home</button>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
